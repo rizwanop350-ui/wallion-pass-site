@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>W</text></svg>" />
+    <title>Wallion Pass</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(circle at top left, rgba(96, 165, 250, 0.18), transparent 35rem),
+          #090b12;
+        color: #f8fafc;
+      }
+
+      main {
+        width: min(90vw, 34rem);
+        padding: 2rem;
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        border-radius: 1.25rem;
+        background: rgba(15, 23, 42, 0.88);
+        box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(12px);
+      }
+
+      h1 {
+        margin: 0 0 1.25rem;
+        font-size: clamp(1.5rem, 6vw, 2.25rem);
+      }
+
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #cbd5e1;
+        font-size: 0.875rem;
+        font-weight: 700;
+      }
+
+      input {
+        width: 100%;
+        height: 3.25rem;
+        padding: 0 1rem;
+        border: 1px solid #334155;
+        border-radius: 0.75rem;
+        outline: none;
+        background: #111827;
+        color: #f8fafc;
+        font: inherit;
+      }
+
+      input:focus {
+        border-color: #60a5fa;
+        box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.12);
+      }
+
+      button {
+        width: 100%;
+        height: 3.25rem;
+        margin-top: 0.75rem;
+        border: 0;
+        border-radius: 0.75rem;
+        background: #3b82f6;
+        color: white;
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #2563eb;
+      }
+
+      #result {
+        min-height: 1.5rem;
+        margin: 1.25rem 0 0;
+        color: #86efac;
+        font-weight: 800;
+      }
+
+      #result.error {
+        color: #fca5a5;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Wallion Check</h1>
+      <label for="wallion">Enter value</label>
+      <input id="wallion" type="text" autocomplete="off" />
+      <button id="check" type="button">Check</button>
+      <p id="result" role="status" aria-live="polite"></p>
+    </main>
+
+    <script>
+      const input = document.querySelector("#wallion");
+      const button = document.querySelector("#check");
+      const result = document.querySelector("#result");
+
+      function checkValue() {
+        const value = input.value.trim();
+        result.classList.toggle("error", value !== "Wallion_786313");
+
+        if (value === "Wallion_786313") {
+          result.textContent = "pass is Wallion_78631";
+        } else if (value) {
+          result.textContent = "No match";
+        } else {
+          result.textContent = "";
+        }
+      }
+
+      button.addEventListener("click", checkValue);
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") checkValue();
+      });
+    </script>
+  </body>
+</html>
